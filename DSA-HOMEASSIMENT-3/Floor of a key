@@ -1,0 +1,50 @@
+
+#include <stdio.h>
+
+// Function to find floor using binary search
+int findFloor(int a[], int n, int key)
+{
+    int low = 0;
+    int high = n - 1;
+    int ans = -1;
+    while (low <= high)
+    {
+        int mid = low + (high - low) / 2;
+        if (a[mid] == key)
+        { return a[mid];
+        }
+        else if (a[mid] < key)
+        {
+            ans = a[mid];
+            low = mid + 1;
+        }
+        else
+        {
+            high = mid - 1;
+        }}
+    return ans;
+}
+int main()
+{
+    int n, key;
+    printf("Enter array size: ");
+    scanf("%d", &n);
+    int a[n];
+    printf("Enter sorted array elements: ");
+    for (int i = 0; i < n; i++)
+    {
+        scanf("%d", &a[i]);
+    }
+    printf("Enter key: ");
+    scanf("%d", &key);
+    int result = findFloor(a, n, key);
+    if (result == -1)
+    {
+        printf("Floor = none\n");
+    }
+    else
+    {
+        printf("Floor = %d\n", result);
+    }
+    return 0;
+}
